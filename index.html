@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batangas</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Search Bar -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Batangas</h1>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search municipality...">
+                    <ul id="search-results" class="search-results"></ul>
+                </div>
+                <button id="reset-btn" class="reset-btn">Reset</button>
+            </div>
+        </header>
+
+        <!-- Main Map Area -->
+        <main class="map-area">
+            <div id="map-container" class="map-container">
+                <div id="zoom-wrapper" class="zoom-wrapper">
+                    <img src="batangas_map.png" alt="Batangas Map" id="base-map" class="base-map">
+                    <svg id="map-overlay" class="map-overlay" viewBox="0 0 1040 692" preserveAspectRatio="xMidYMid meet">
+                        <!-- Municipality Hotspots -->
+                        <g class="hotspot" data-name="Nasugbu">
+                            <rect x="320" y="110" width="80" height="120" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Lipa City">
+                            <rect x="640" y="420" width="100" height="100" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Batangas City">
+                            <rect x="630" y="600" width="100" height="150" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Tanauan City">
+                            <rect x="630" y="300" width="80" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Calatagan">
+                            <rect x="320" y="480" width="60" height="150" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="San Juan">
+                            <rect x="780" y="600" width="80" height="150" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Mabini">
+                            <rect x="480" y="700" width="60" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Taal">
+                            <rect x="530" y="550" width="40" height="40" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Calaca">
+                            <rect x="440" y="380" width="60" height="100" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Lemery">
+                            <rect x="480" y="420" width="30" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Bauan">
+                            <rect x="520" y="600" width="60" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Rosario">
+                            <rect x="700" y="600" width="100" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Santo Tomas">
+                            <rect x="720" y="320" width="60" height="120" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Padre Garcia">
+                            <rect x="640" y="470" width="100" height="40" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Lobo">
+                            <rect x="590" y="650" width="100" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Tingloy">
+                            <rect x="420" y="700" width="60" height="60" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Talisay">
+                            <rect x="480" y="220" width="60" height="60" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Laurel">
+                            <rect x="430" y="280" width="60" height="60" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="San Luis">
+                            <rect x="440" y="450" width="40" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Ibaan">
+                            <rect x="560" y="510" width="40" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Tuy">
+                            <rect x="350" y="300" width="60" height="80" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Lian">
+                            <rect x="310" y="320" width="40" height="100" fill="transparent" />
+                        </g>
+                        <g class="hotspot" data-name="Balayan">
+                            <rect x="340" y="380" width="60" height="60" fill="transparent" />
+                        </g>
+                    </svg>
+                    <!-- Marker Container (Inside zoom-wrapper to scale with map) -->
+                    <div id="marker-container" class="marker-container"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Small Municipality Info Sidebar/Overlay -->
+        <div id="info-overlay" class="info-overlay hidden">
+            <h2 id="place-name">Municipality Name</h2>
+            <p id="place-description">Description goes here.</p>
+            <div class="info-footer">
+                <small>Click markers to view spots</small>
+            </div>
+        </div>
+
+        <!-- Lightbox for Image Viewing -->
+        <div id="lightbox" class="lightbox hidden">
+            <span class="close-lightbox">&times;</span>
+            <img id="lightbox-img" src="" alt="Full View">
+            <div id="lightbox-caption">Caption goes here</div>
+        </div>
+
+        <!-- Spot Details Dialog -->
+        <div id="spot-dialog" class="spot-dialog hidden">
+            <div class="spot-dialog-content">
+                <span class="spot-dialog-close">&times;</span>
+                <div class="spot-dialog-header">
+                    <h2 id="spot-dialog-title">Spot Name</h2>
+                </div>
+                <div class="spot-dialog-body">
+                    <div class="spot-section">
+                        <h3>Description</h3>
+                        <p id="spot-dialog-description">Description goes here</p>
+                    </div>
+                    <div class="spot-section">
+                        <h3>Local Delicacies</h3>
+                        <p id="spot-dialog-delicacies">Delicacies go here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
